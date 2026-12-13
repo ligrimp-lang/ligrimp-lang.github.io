@@ -33,6 +33,7 @@ body {
 .brand { font-family: var(--display); font-weight: 700; font-size: 18px; letter-spacing: -0.01em; }
 .brand b { color: var(--accent); font-weight: 700; }
 .top nav { font-size: 14px; gap: 18px; color: var(--dim); }
+@media (max-width: 1500px) { .top nav { gap: 12px; font-size: 13px; } }
 
 /* hero: the headline across the page, then the words beside the apps laid out like a home screen */
 .hero { padding: 112px 0 96px; }
