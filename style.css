@@ -1,323 +1,146 @@
-/* diver.today — one page, five apps, nothing else. */
+/* diver.today: what every page shares. The look is the apps' own of December 2026: a pale page, white cards with a one-pixel edge,
+   solid colours, nothing bold, big condensed figures. Each app has its palette (light, then dark), copied from the apps' code. */
 
 :root {
-  --bg: #0b0f14;
-  --bg-2: #10161d;
-  --ink: #eef2f4;
-  --dim: #9aa6ae;
-  --rule: #1d242c;
-  --accent: #4fd1c5;
-  --accent-ink: #082124;
-  --max: 1180px;
+  color-scheme: light dark;
+  --text: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --cond: Bahnschrift, sans-serif-condensed, system-ui, "Arial Narrow", sans-serif;   /* with font-stretch: 75%; on Apple devices this is SF Pro, condensed */
+  --page: #f3f4f6; --card: #fff; --rule: #dcdfe4; --tile: #eceef1; --ink: #111316; --dim: #4c5360;
+  --accent: #0a6e70; --on-accent: #fff; --accent-ink: var(--on-accent); --added: #6a4e86; --limit: #b25a00; --deco: #2e7d3a;
+}
+.mac { --page: #f3f4f6; --card: #fff; --rule: #dcdfe4; --tile: #eceef1; --water: #d5dae1; --band: #1b1e24; --band-2: #b9c0ca; --ink: #111316; --dim: #4c5360; --accent: #24707f; --on-accent: #fff; }
+.rec { --page: #f1f6f6; --card: #fff; --rule: #d3e0e0; --tile: #e1eeee; --water: #cde8e6; --band: #0a4f52; --band-2: #bfe6e3; --ink: #0b1d1e; --dim: #46595a; --accent: #0a6e70; --on-accent: #fff; }
+.tech { --page: #f4f3f8; --card: #fff; --rule: #dedcea; --tile: #eae8f3; --water: #dad6f0; --band: #3b3a78; --band-2: #d5d3f2; --ink: #15142a; --dim: #53526a; --accent: #4a49a0; --on-accent: #fff; }
+.pro { --page: #f8f3f3; --card: #fff; --rule: #ead9d9; --tile: #f6e6e5; --water: #f3dcdb; --band: #a31d1b; --band-2: #ffd9d4; --ink: #241111; --dim: #6a5150; --accent: #b3211e; --on-accent: #fff; }
+.deco { --page: #f1f5f7; --card: #fff; --rule: #d5dfe4; --tile: #e2ecf0; --water: #cfe6ec; --band: #0c4350; --band-2: #a9e6ee; --ink: #0c1c21; --dim: #475a61; --accent: #0b6d7c; --on-accent: #fff; }
+.reel { --page: #f1f6f4; --card: #fff; --rule: #d3e2dc; --tile: #e0eee8; --water: #cbe7dd; --band: #0b5d4c; --band-2: #b9ecdc; --ink: #0c1f1a; --dim: #465a53; --accent: #0c6f5a; --on-accent: #fff; }
+.log { --page: #f2f5f9; --card: #fff; --rule: #d8e0ea; --tile: #e4ecf4; --water: #d3e9f2; --band: #2a5286; --band-2: #bfe9f2; --ink: #0b1724; --dim: #475769; --accent: #0b6a8c; --on-accent: #fff; }
+.ccr { --page: #f3f5f8; --card: #fff; --rule: #dce1e8; --tile: #e8edf5; --water: #dce6f3; --band: #12305f; --band-2: #bfd3f2; --ink: #0c1626; --dim: #4a5568; --accent: #1f4380; --on-accent: #fff; }
+.rig { --page: #f2f6fa; --card: #fff; --rule: #d8e2ec; --tile: #e3edf7; --water: #d2e8f7; --band: #1f5c99; --band-2: #bfe0f7; --ink: #0b1724; --dim: #475769; --accent: #0b64b8; --on-accent: #fff; }
+.breathe { --page: #eef3f6; --card: #fff; --rule: #d5e0e7; --tile: #e2ebf0; --water: #d3e2ec; --band: #35608f; --band-2: #cfe3f5; --ink: #101c26; --dim: #4a5b68; --accent: #2f5f94; --on-accent: #fff; }
+@media (prefers-color-scheme: dark) {
+  :root { --page: #0e0f12; --card: #17191d; --rule: #2b2e35; --tile: #1f2227; --ink: #f1f2f4; --dim: #a6adb8; --accent: #5fd0cc; --on-accent: #061516; --added: #c2a8e0; --limit: #ffc24d; --deco: #7dd891; }
+  .mac { --page: #0e0f12; --card: #17191d; --rule: #2b2e35; --tile: #1f2227; --water: #2b3038; --band: #1d2026; --band-2: #b0b7c2; --ink: #f1f2f4; --dim: #a6adb8; --accent: #6bc4dc; --on-accent: #061218; }
+  .rec { --page: #081314; --card: #101f20; --rule: #243a3b; --tile: #162b2c; --water: #12383a; --band: #073a3d; --band-2: #bfe6e3; --ink: #eef7f7; --dim: #a3b8b9; --accent: #5fd0cc; --on-accent: #061516; }
+  .tech { --page: #0c0b14; --card: #161522; --rule: #2c2a44; --tile: #1d1b30; --water: #25224a; --band: #2b2a5c; --band-2: #d5d3f2; --ink: #f1f0fa; --dim: #b0aec8; --accent: #a9a7f0; --on-accent: #100f22; }
+  .pro { --page: #140b0b; --card: #201413; --rule: #432726; --tile: #2e1b1a; --water: #4a1f1d; --band: #7c1715; --band-2: #ffd9d4; --ink: #faf0ef; --dim: #c9b0ae; --accent: #ff9d94; --on-accent: #240807; }
+  .deco { --page: #091215; --card: #111e22; --rule: #25383e; --tile: #182a2f; --water: #14383f; --band: #0a3540; --band-2: #a9e6ee; --ink: #eef6f8; --dim: #a4b7bd; --accent: #4fd3e2; --on-accent: #051518; }
+  .reel { --page: #081310; --card: #10201b; --rule: #243c34; --tile: #162c25; --water: #123a2f; --band: #08463a; --band-2: #b9ecdc; --ink: #eef8f4; --dim: #a3b9b1; --accent: #62d3b5; --on-accent: #061611; }
+  .log { --page: #0a1018; --card: #121b26; --rule: #26364a; --tile: #18283a; --water: #12384a; --band: #1c3a62; --band-2: #bfe9f2; --ink: #eef5fa; --dim: #a6b6c7; --accent: #3fd3e3; --on-accent: #061218; }
+  .ccr { --page: #0a0f18; --card: #131b29; --rule: #2a3447; --tile: #1b2638; --water: #1c2f4e; --band: #0d2346; --band-2: #bfd3f2; --ink: #f2f5fa; --dim: #a9b4c6; --accent: #8db0e6; --on-accent: #0a0f18; }
+  .rig { --page: #0a1119; --card: #121c27; --rule: #26384b; --tile: #182a3e; --water: #123552; --band: #154573; --band-2: #bfe0f7; --ink: #eef5fa; --dim: #a6b6c7; --accent: #6db4f5; --on-accent: #061218; }
+  .breathe { --page: #0b1116; --card: #131c23; --rule: #273640; --tile: #1a262f; --water: #1b3345; --band: #274a70; --band-2: #cfe3f5; --ink: #eef4f8; --dim: #a7b6c1; --accent: #8fc0ee; --on-accent: #08131d; }
 }
 
 * { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-
-body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--ink);
-  font: 400 17px/1.55 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Inter, system-ui, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
-}
-
+body { margin: 0; background: var(--page); color: var(--ink); font: 400 19px/1.5 var(--text); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
 a { color: inherit; text-decoration: none; }
 img { display: block; }
+h1, h2, h3, .c { font-family: var(--cond); font-stretch: 75%; font-weight: 400; letter-spacing: 0; text-wrap: balance; }
+p, li { text-wrap: pretty; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 8px; }
+[hidden] { display: none !important; }
 
-.wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
 
-/* Top bar */
-.top {
-  position: sticky; top: 0; z-index: 10;
-  background: color-mix(in srgb, var(--bg) 78%, transparent);
-  -webkit-backdrop-filter: saturate(160%) blur(18px);
-  backdrop-filter: saturate(160%) blur(18px);
-  border-bottom: 1px solid var(--rule);
-}
-.top .wrap { display: flex; align-items: center; justify-content: space-between; height: 56px; gap: 24px; }
-.brand { font-weight: 600; letter-spacing: -0.01em; color: var(--ink); }
-.brand b { color: var(--accent); font-weight: 600; }
-.top nav { display: flex; gap: 16px; font-size: 14px; color: var(--dim); overflow-x: auto; white-space: nowrap; scrollbar-width: none; }
-.top nav::-webkit-scrollbar { display: none; }
-.top nav a:hover { color: var(--ink); }
-@media (max-width: 1500px) { .top nav { gap: 12px; font-size: 13px; } }
+/* the bar with the site's name; it scrolls away with the page (on an iPhone a stuck bar would sit below Safari's own) */
+.top .wrap { display: flex; align-items: center; height: 72px; }
+.brand { font: 400 34px/1 var(--cond); font-stretch: 75%; color: var(--ink); }
+.brand b { color: var(--accent); font-weight: 400; }
 
-/* Hero */
-.hero { padding: 96px 0 56px; }
-.hero h1 {
-  font-size: clamp(40px, 7vw, 76px);
-  line-height: 1.02;
-  letter-spacing: -0.03em;
-  font-weight: 650;
-  margin: 0 0 22px;
-  max-width: 14ch;
-}
-.hero p { font-size: clamp(18px, 2.2vw, 22px); color: var(--dim); max-width: 40ch; margin: 0 0 40px; }
-.icons { list-style: none; margin: 0; padding: 0; display: flex; gap: 18px; flex-wrap: wrap; }
-.icons a { display: block; border-radius: 22%; transition: transform .25s ease; }
-.icons a:hover { transform: translateY(-3px); }
-.icons img { width: 96px; height: 96px; border-radius: 22%; box-shadow: 0 10px 30px rgba(0, 0, 0, .45); }
+/* buttons: solid and high, as in the apps */
+.actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.store, .more { display: inline-flex; align-items: center; min-height: 60px; padding: 10px 26px; border-radius: 16px; font-size: 19px; line-height: 1.2; }
+.store { background: var(--accent); color: var(--on-accent); }
+.more { background: var(--tile); color: var(--ink); }
+.store:hover, .more:hover { filter: brightness(1.08); }
 
-/* App sections */
-.app { padding: 0 0 24px; }
-.stage { position: relative; aspect-ratio: 16 / 9; background: var(--bg-2); overflow: hidden; }
-.stage video, .stage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.stage video { opacity: 0; transition: opacity .6s ease; }
-.stage video.on { opacity: 1; }
-.stage::after {
-  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 18%;
-  background: linear-gradient(to bottom, transparent, var(--bg));
-  pointer-events: none;
-}
-.stage.bright::after { display: none; }   /* a store journey on its light grey, in a dark section: a clean edge, no fade into the dark */
-.stage .play {
-  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
-  width: 74px; height: 74px; border-radius: 50%; border: 0; cursor: pointer;
-  background: color-mix(in srgb, var(--ink) 92%, transparent); color: var(--bg);
-  display: none; align-items: center; justify-content: center;
-}
-.stage .play svg { width: 28px; height: 28px; margin-left: 4px; }
-.stage.manual .play { display: flex; }
-
-.meta { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px 64px; padding-top: 36px; padding-bottom: 32px; align-items: start; }
-.title { display: flex; gap: 18px; align-items: center; }
-.title img { width: 72px; height: 72px; border-radius: 22%; flex: none; }
-.title h2 { margin: 0; font-size: 30px; line-height: 1.1; letter-spacing: -0.02em; font-weight: 650; }
-.title p { margin: 4px 0 0; color: var(--dim); font-size: 16px; }
-.blurb { margin: 0 0 22px; font-size: 18px; color: var(--ink); max-width: 56ch; }
-.actions { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
-.store {
-  display: inline-flex; align-items: center; gap: 10px;
-  padding: 12px 20px; border-radius: 999px;
-  background: var(--ink); color: var(--bg); font-weight: 600; font-size: 15px;
-  transition: background .2s ease, transform .2s ease;
-}
-.store:hover { background: #fff; transform: translateY(-1px); }
-.store.soon { background: transparent; color: var(--ink); border: 1px solid #3a444d; }
-.store.soon:hover { background: var(--bg-2); }
-.more { color: var(--dim); font-size: 15px; border-bottom: 1px solid var(--rule); padding-bottom: 1px; }
-.more:hover { color: var(--ink); border-color: var(--dim); }
-.note { margin: 14px 0 0; color: var(--dim); font-size: 14px; }
-
-/* The second proposition of the same app — on a bright section of its own — and the family section */
-.app.pro {
-  --bg: #eaf6f3; --bg-2: #dcefeb; --ink: #0c1b1f; --dim: #48616a; --rule: #c6ddd8; --accent-ink: #082124;
-  background: #e9f5f2;
-  color: var(--ink);
-}
-.app.pro .stage::after { background: linear-gradient(to bottom, transparent, #e9f5f2); }
-.app.pro .store { background: var(--ink); color: #f3faf8; }
-.app.pro .store:hover { background: #000; }
-.app.pro .more { border-color: #b7d2cc; }
-.app.pro .soon-mark { color: #0f8f84; }
-.app.pro .title h2 { font-size: 26px; }
-/* The Mac app: the page's warm section, orange above and red below, so the page is not all dark blue (Rustam, 2026-11-05). Its video is on the same sunset water. */
-.app.mac {
-  --bg: #b42a18; --bg-2: #a82516; --ink: #fff; --dim: #ffe9dc; --rule: rgba(255,255,255,.28); --accent: #ffd696; --accent-ink: #5a1208;
-  background: #b42a18;
-  color: var(--ink);
-}
-.app.mac .stage::after { background: linear-gradient(to bottom, transparent, #b42a18); }
-.app.mac .store { background: #fff; color: #8f1d0f; }
-.app.mac .store:hover { background: #ffe9dc; }
-.app.mac .more { color: #fff; border-color: rgba(255,255,255,.55); }
-.app.mac .title p, .app.mac .line { color: var(--dim); }
-/* Coming soon: an app in review, the last section; its heading sits above the video */
-.coming-head { padding-top: 56px; padding-bottom: 28px; }
-.coming-head h2 { margin: 0; font-size: 30px; line-height: 1.1; letter-spacing: -0.02em; font-weight: 650; }
-.title h3 { margin: 0; font-size: 30px; line-height: 1.1; letter-spacing: -0.02em; font-weight: 650; }
-@media (max-width: 760px) { .coming-head { padding-top: 40px; padding-bottom: 20px; } .title h3 { font-size: 24px; } }
-.soon-mark { color: var(--accent); font-weight: 600; margin-left: 1px; }
-.family { padding: 72px 0 56px; }
-.family h2 { margin: 0 0 12px; font-size: 30px; line-height: 1.1; letter-spacing: -0.02em; font-weight: 650; }
-.family .lead { margin: 0 0 28px; font-size: 18px; color: var(--dim); max-width: 56ch; }
-.family ul { list-style: none; margin: 0 0 28px; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 48px; max-width: 980px; }
-.family li { font-size: 17px; color: var(--ink); padding-left: 18px; border-left: 2px solid var(--accent); }
-.family li b { font-weight: 600; }
-.family .note { max-width: 72ch; }
-.family .note a { color: var(--dim); border-bottom: 1px solid var(--rule); }
-.family .note a:hover { color: var(--ink); }
-@media (max-width: 760px) {
-  .family { padding: 48px 0 40px; }
-  .family ul { grid-template-columns: 1fr; gap: 14px; }
-  .app.pro .title h2 { font-size: 22px; }
-}
-
-/* Footer */
-footer { padding: 40px 0 64px; color: var(--dim); font-size: 14px; }
-footer .wrap { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+footer { padding: 48px 0 72px; color: var(--dim); font-size: 16px; line-height: 1.5; }
+footer .wrap { display: grid; gap: 14px; }
+footer a { text-decoration: underline; text-underline-offset: 3px; }
 footer a:hover { color: var(--ink); }
 
-@media (max-width: 760px) {
-  .hero { padding: 64px 0 40px; }
-  .meta { grid-template-columns: 1fr; gap: 20px; padding-top: 24px; padding-bottom: 20px; }
-  .stage { aspect-ratio: 4 / 5; }
-  .icons { gap: 12px; }
-  .icons img { width: 72px; height: 72px; }
-  .title img { width: 60px; height: 60px; }
-  .title h2 { font-size: 26px; }
-  .blurb { font-size: 17px; }
-  .top nav { display: none; }
-}
+/* Reading pages: the episodes and the privacy page. One white card, a big condensed title, and in an episode each step's formula as a
+   big figure on its own tile. */
+.prose { max-width: 940px; margin: 0 auto; padding: clamp(20px, 5vw, 56px) 24px 0; }
+.prose h1 { margin: 0 0 18px; font-size: clamp(54px, 9vw, 104px); line-height: .92; }
+.prose .byline { margin: 0 0 36px; color: var(--dim); font-size: 17px; line-height: 1.4; }
+.prose h2 { margin: 1.5em 0 .45em; font-size: clamp(36px, 5vw, 52px); line-height: 1; }
+.prose p, .prose ul { margin: 0 0 1.1em; font-size: 20px; line-height: 1.6; }
+.prose ul { padding-left: 1.1em; }
+.prose li { margin: 0 0 .35em; }
+.prose p a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.prose code { font-size: .86em; padding: 2px 7px; border-radius: 8px; background: var(--tile); overflow-wrap: anywhere; }
+.prose .lead { font-size: clamp(20px, 2.6vw, 24px); line-height: 1.5; }
 
-/* On a phone the bar scrolls away with the page. iOS Safari keeps its own address bar over the
-   top of the screen and parks a sticky bar underneath it, a hand's width below the top edge, with
-   the page showing above it. Either at the very top or not stuck at all: not stuck. */
-@media (max-width: 760px), (pointer: coarse) and (max-height: 520px) {
-  .top { position: static; }
-}
-
-/* question pages */
-.prose { max-width: 728px; margin: 0 auto; padding: 72px 24px 8px; }
-.prose h1 { font-size: clamp(30px, 5vw, 44px); line-height: 1.12; letter-spacing: -0.025em; font-weight: 650; margin: 0 0 14px; }
-.prose .byline { margin: 0 0 40px; color: var(--dim); font-size: 14px; line-height: 1.4; }
-.prose h2 { font-size: 22px; line-height: 1.25; letter-spacing: -0.015em; font-weight: 650; margin: 2.2em 0 .6em; }
-.prose p { margin: 0 0 1.2em; font-size: 18px; line-height: 1.7; }
-.prose p a { color: var(--accent); border-bottom: 0; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
-.prose a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
-.prose table { width: 100%; border-collapse: collapse; margin: 0 0 1.4em; font-size: 16px; font-variant-numeric: tabular-nums; }
-.prose th, .prose td { text-align: left; padding: 9px 12px 9px 0; border-bottom: 1px solid var(--rule); }
-.prose th { color: var(--dim); font-weight: 500; font-size: 14px; }
-.prose th.n, .prose td.n { text-align: right; padding-right: 0; }
-.prose tbody tr:last-child td { font-weight: 600; border-bottom: 0; }
-.closing { display: grid; grid-template-columns: 72px 1fr; gap: 18px; align-items: start; margin-top: 56px; padding-top: 32px; border-top: 1px solid var(--rule); }
-.closing img { width: 72px; height: 72px; border-radius: 22%; }
-.prose .closing h2 { margin: 0; font-size: 24px; }
-.prose .closing p { margin: 4px 0 0; font-size: 16px; line-height: 1.5; color: var(--dim); }
-.prose .closing .actions, .prose .closing .note { grid-column: 1 / -1; }
-.prose .closing .note { margin: 0; }
-.prose ul { margin: 0 0 1.2em; padding-left: 1.2em; font-size: 18px; line-height: 1.7; }
-.prose li { margin: 0 0 .3em; }
 .prose .episode { margin: 0 0 32px; }
-.prose .episode video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 14px; background: #000; }
-.prose .episode figcaption { margin: 10px 0 0; color: var(--dim); font-size: 14px; line-height: 1.4; }
-.prose code { font-size: .88em; padding: 1px 6px; border-radius: 6px; background: rgba(255,255,255,.07); overflow-wrap: break-word; }
-main + footer { margin-top: 56px; }
+.prose .episode video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: clamp(18px, 3vw, 32px); background: #000; }
+.prose .episode figcaption { margin: 12px 0 0; color: var(--dim); font-size: 17px; line-height: 1.4; }
 
-/* Episode pages, read as a worked example (2026-11-02): a lead, the example dive as a table, the steps as a numbered list with each
-   formula on its own line, the rule as a callout, and the transcript folded away. */
-.prose .lead { font-size: 20px; line-height: 1.6; color: var(--ink); }
-.prose table.example { margin: 0 0 1.6em; }
-.prose table.example th { width: 42%; padding-right: 16px; color: var(--dim); font-size: 15px; font-weight: 500; vertical-align: top; }
-.prose table.example td { vertical-align: top; }
-.prose table.example td { font-weight: 600; }
-.prose table.data caption { caption-side: top; text-align: left; padding: 0 0 8px; color: var(--ink); font-size: 16px; font-weight: 600; }
-.prose table.data tbody th { color: var(--ink); font-size: 16px; font-weight: 500; }
-.prose table.data tbody tr:last-child td { font-weight: 400; }
-.prose table.example tbody tr:last-child th, .prose table.data tbody tr:last-child th { border-bottom: 0; }
-.prose .table-note { color: var(--dim); font-size: 15px; line-height: 1.5; }
-.prose ul.table-notes { color: var(--dim); font-size: 15px; line-height: 1.5; margin: 0 0 1.6em; }
-.prose ol.steps { list-style: none; counter-reset: step; margin: 0 0 1.6em; padding: 0; }
-.prose ol.steps > li { counter-increment: step; position: relative; margin: 0 0 24px; padding: 0 0 0 48px; }
-.prose ol.steps > li::before {
-  content: counter(step); position: absolute; left: 0; top: 0; width: 32px; height: 32px; border-radius: 50%;
-  display: grid; place-items: center; background: var(--bg-2); border: 1px solid var(--rule); color: var(--accent);
-  font-size: 15px; font-weight: 650; font-variant-numeric: tabular-nums;
-}
-.prose ol.steps > li.plus { counter-increment: none; }
-.prose ol.steps > li.plus::before { content: "+" / ""; font-size: 18px; }
-.prose ol.steps .step { margin: 4px 0 8px; font-size: 18px; line-height: 1.4; font-weight: 650; }
-.prose ol.steps .why { margin: 8px 0 0; color: var(--dim); font-size: 16px; line-height: 1.55; }
-.prose .formula {
-  font-size: 18px; line-height: 1.45; font-weight: 500; font-variant-numeric: tabular-nums; color: var(--ink);
-}
-.prose .formula { margin: 0; padding: 12px 16px; border-radius: 10px; background: var(--bg-2); border: 1px solid var(--rule); overflow-wrap: break-word; }
-.prose .formula b { color: var(--accent); font-weight: 650; white-space: nowrap; }
-.prose .callout { margin: 0 0 1.6em; padding: 18px 20px; border-left: 3px solid var(--accent); border-radius: 0 12px 12px 0; background: var(--bg-2); }
-.prose .callout p { margin: 0 0 .5em; font-size: 17px; line-height: 1.6; }
-.prose .callout p:last-child { margin-bottom: 0; }
-.prose .callout .callout-title { color: var(--accent); font-size: 14px; font-weight: 650; letter-spacing: .06em; text-transform: uppercase; }
-.prose details.transcript { margin: 2.4em 0 0; border-top: 1px solid var(--rule); padding-top: 16px; }
-.prose details.transcript summary {
-  cursor: pointer; list-style: none; display: flex; align-items: center; gap: 10px; font-size: 20px; font-weight: 650; padding: 4px 0 12px;
-}
-.prose details.transcript summary::-webkit-details-marker { display: none; }
-.prose details.transcript summary::before {
-  content: "+"; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--rule);
-  color: var(--accent); font-size: 18px; font-weight: 500;
-}
-.prose details.transcript[open] summary::before { content: "−" / ""; }
-.prose details.transcript summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 6px; }
-.prose details.transcript p { color: var(--dim); font-size: 16px; line-height: 1.65; }
-
-@media (max-width: 760px) {
-  .prose { padding: 40px 24px 0; }
-  .prose .lead { font-size: 18px; }
-  .prose ol.steps > li { padding-left: 42px; }
-  .prose .formula { font-size: 17px; padding: 10px 12px; }
-  .prose table.example th { width: 40%; }
-  .prose h2 { font-size: 20px; }
-  .prose p, .prose ul { font-size: 17px; }
-  .closing { grid-template-columns: 60px 1fr; margin-top: 40px; }
-  .closing img { width: 60px; height: 60px; }
-}
-
-/* Answers for divers: the reviewed episodes, on the home page (2026-11-01) */
-.answers { padding: 72px 0 56px; }
-.answers h2 { margin: 0 0 12px; font-size: 30px; line-height: 1.1; letter-spacing: -0.02em; font-weight: 650; }
-.answers .lead { margin: 0 0 32px; font-size: 18px; color: var(--dim); max-width: 60ch; }
-.eps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 40px; }
-.ep video { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 14px; background: #000; }
-.ep h3 { margin: 16px 0 6px; font-size: 19px; line-height: 1.25; font-weight: 600; letter-spacing: -0.01em; }
-.ep h3 a { color: var(--ink); border-bottom: 1px solid var(--rule); }
-.ep h3 a:hover { border-color: var(--dim); }
-.ep p { margin: 0; font-size: 15px; color: var(--dim); }
-@media (max-width: 960px) { .eps { grid-template-columns: 1fr; gap: 40px; max-width: 640px; } }
-@media (max-width: 760px) { .answers { padding: 48px 0 40px; } }
-.ep-stage { position: relative; }
-.ep-stage .play {
-  position: absolute; right: 16px; bottom: 16px; width: 56px; height: 56px; border-radius: 50%; border: 0; cursor: pointer;
-  display: flex; align-items: center; justify-content: center; background: var(--accent); color: var(--accent-ink);
-}
-.ep-stage .play svg { width: 22px; height: 22px; margin-left: 3px; }
-
-/* review 2026-11-02: the rule's formula on the callout, phone tap targets, balanced wraps, readable row lines */
-.prose .callout .formula { background: var(--bg); }
-.prose h1, .prose h2, .prose .step { text-wrap: balance; }
-.prose p, .prose li { text-wrap: pretty; }
-.prose th, .prose td { border-bottom-color: #2a343e; }
-@media (max-width: 760px) {
-  .prose .closing .actions { display: grid; gap: 0; }
-  .prose .closing .store { justify-self: start; margin-bottom: 8px; }
-  .prose .closing .more { display: block; padding: 12px 0; font-size: 16px; border-bottom: 1px solid var(--rule); }
-}
-.prose table.checks td, .prose table.checks tbody tr:last-child td { font-weight: 400; }
+/* tables: one white card, the figures condensed */
+.prose table { width: 100%; margin: 0 0 1.4em; border: 1px solid var(--rule); border-spacing: 0; border-collapse: separate; border-radius: 26px; background: var(--card); font-variant-numeric: tabular-nums; }
+.prose th, .prose td { padding: 14px 24px; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: baseline; }
+.prose th { color: var(--dim); font-size: 18px; line-height: 1.3; font-weight: 400; }
+.prose td, .prose table.data tbody th { color: var(--ink); font: 400 clamp(23px, 3.2vw, 30px)/1.15 var(--cond); font-stretch: 75%; }
+.prose tbody tr:last-child > * { border-bottom: 0; }
+.prose th.n, .prose td.n { text-align: right; }
+.prose table b { font-weight: 400; }
+.prose table.example th { width: 38%; }
 .prose table.checks th { width: 28%; }
-.prose .formula .res { white-space: nowrap; }
-@media (max-width: 600px) { .prose table.example th { width: 34%; } }
+.prose table.checks td { font: 400 19px/1.45 var(--text); font-stretch: 100%; }
+.prose table.data caption { caption-side: top; text-align: left; padding: 0 0 12px; font-size: 20px; }
+.prose .table-note, .prose ul.table-notes { color: var(--dim); font-size: 18px; line-height: 1.5; }
 .prose .trim-table { margin-top: 20px; }
 
-/* the Mac app's list of what it covers */
-.mac-features { list-style: none; margin: 18px 0 22px; padding: 0; display: grid; gap: 10px; }
-.mac-features li { color: inherit; line-height: 1.45; }
-.mac-features b { font-weight: 600; }
-/* a still of one feature, under an app's words */
-.feature-shot { display: block; width: 100%; max-width: 640px; height: auto; margin: 0 0 22px; border-radius: 12px; border: 1px solid var(--rule); }
-.feature-shot.phone { max-width: 300px; border-radius: 22px; }
-.feature-video { background: var(--rule); }
-.news { margin: 0 0 22px; }
-.news .new-tag { margin: 0 0 10px; }
-.news-list { list-style: disc; margin: 0 0 18px; padding-left: 1.2em; display: grid; gap: 8px; }
-.news-list li { line-height: 1.45; }
-.news-list b { font-weight: 600; }
-.news-note { margin: -6px 0 18px; font-size: 14px; line-height: 1.45; color: var(--dim); }
-/* a feature that is new, marked in the app's own accent (Rustam, 2026-11-19: "highlight its a new feature made available nov 2026") */
-.new-tag { display: inline-block; margin-right: 6px; padding: 2px 9px; border-radius: 999px; background: var(--accent); color: var(--accent-ink); font-size: 12px; font-weight: 650; letter-spacing: .02em; line-height: 1.5; vertical-align: 1px; white-space: nowrap; }
+/* the steps */
+.prose ol.steps { list-style: none; counter-reset: step; margin: 0 0 1.6em; padding: 0; display: grid; gap: 14px; }
+.prose ol.steps > li { counter-increment: step; position: relative; margin: 0; padding: 24px 28px 26px 108px; border: 1px solid var(--rule); border-radius: 26px; background: var(--card); }
+.prose ol.steps > li::before { content: counter(step); position: absolute; left: 24px; top: 24px; width: 60px; height: 60px; display: grid; place-items: center; border-radius: 18px; background: var(--accent); color: var(--on-accent); font: 400 38px/1 var(--cond); font-stretch: 75%; }
+.prose ol.steps > li.plus { counter-increment: none; }
+.prose ol.steps > li.plus::before { content: "+" / ""; }
+.prose ol.steps .step { margin: 0 0 14px; font-size: 21px; line-height: 1.35; text-wrap: balance; }
+.prose ol.steps .why { margin: 12px 0 0; color: var(--dim); font-size: 18px; line-height: 1.5; }
+.prose .formula { margin: 0; padding: 16px 20px; border-radius: 18px; background: var(--tile); color: var(--ink); font: 400 clamp(27px, 4.4vw, 42px)/1.12 var(--cond); font-stretch: 75%; font-variant-numeric: tabular-nums; overflow-wrap: break-word; }
+.prose .formula b { color: var(--accent); font-weight: 400; white-space: nowrap; }
+.prose .formula .res { white-space: nowrap; }
 
-/* Answers for divers, folded by default (Rustam, 2026-11-10: "make the section with education videos expandable and collapsed by
-   default as it takes too much space and runs before the applications") */
-.answers:has(.answers-fold:not([open])) { padding: 40px 0 36px; }
-.answers-fold > summary { list-style: none; cursor: pointer; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; }
-.answers-fold > summary::-webkit-details-marker { display: none; }
-.answers-fold > summary h2 { margin: 0; }
-.answers-what { font-size: 16px; color: var(--dim); }
-.answers-toggle { margin-left: auto; font-size: 15px; font-weight: 600; color: var(--accent); border: 1px solid var(--rule); border-radius: 999px; padding: 6px 14px; }
-.answers-toggle::before { content: "Show the episodes  \25BE"; }
-.answers-fold[open] .answers-toggle::before { content: "Hide  \25B4"; }
-.answers-fold > summary:hover .answers-toggle { border-color: var(--dim); }
-.answers-fold > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 6px; border-radius: 8px; }
-.answers-fold[open] > summary { margin-bottom: 12px; }
-@media (max-width: 760px) { .answers-toggle { margin-left: 0; } }
+/* the rule: one solid tile */
+.prose .callout { margin: 0 0 1.6em; padding: clamp(24px, 4vw, 40px); border-radius: 30px; background: var(--band, var(--accent)); color: #fff; }
+.prose .callout p { margin: 0 0 .6em; font-size: clamp(21px, 2.8vw, 26px); line-height: 1.4; }
+.prose .callout p:last-child { margin-bottom: 0; }
+.prose .callout b, .prose .callout strong { font-weight: 400; }
+.prose .callout .callout-title { font: 400 clamp(38px, 5vw, 54px)/1 var(--cond); font-stretch: 75%; color: var(--band-2, #fff); }
+.prose .callout .formula { background: rgba(255, 255, 255, .14); color: #fff; }
+.prose .callout .formula b { color: inherit; }
+.prose .callout p a { color: inherit; }
+
+.prose details.transcript { margin: 0 0 1.6em; padding: 0 28px; border: 1px solid var(--rule); border-radius: 26px; background: var(--card); }
+.prose details.transcript summary { display: flex; align-items: center; justify-content: space-between; min-height: 84px; list-style: none; cursor: pointer; font: 400 34px/1 var(--cond); font-stretch: 75%; }
+.prose details.transcript summary::-webkit-details-marker { display: none; }
+.prose details.transcript summary::after { content: "+" / ""; width: 52px; height: 52px; display: grid; place-items: center; border-radius: 16px; background: var(--tile); color: var(--accent); }
+.prose details.transcript[open] summary::after { content: "−" / ""; }
+.prose details.transcript p { color: var(--dim); font-size: 19px; line-height: 1.6; }
+
+/* the app at the end of an episode */
+.closing { display: grid; grid-template-columns: 96px 1fr; gap: 20px 24px; align-items: start; margin-top: 16px; padding: 28px; border: 1px solid var(--rule); border-radius: 30px; background: var(--card); }
+.closing img { width: 96px; height: 96px; border-radius: 22.5%; }
+.prose .closing h2 { margin: 0; font-size: clamp(36px, 5vw, 48px); }
+.prose .closing p { margin: 10px 0 0; font-size: 19px; line-height: 1.45; color: var(--dim); }
+.prose .closing .actions { grid-column: 1 / -1; }
+main + footer { margin-top: 40px; }
+
+@media (max-width: 760px) {
+  .prose { padding-inline: 16px; }
+  .prose th, .prose td { padding: 12px 16px; }
+  .prose th { font-size: 17px; }
+  .prose p, .prose ul { font-size: 19px; }
+  .prose ol.steps > li { padding: 18px; }
+  .prose ol.steps > li::before { position: static; width: 52px; height: 52px; margin-bottom: 14px; font-size: 32px; border-radius: 16px; }
+  .prose details.transcript { padding-inline: 20px; }
+  .closing { grid-template-columns: 72px 1fr; padding: 20px; gap: 18px; }
+  .closing img { width: 72px; height: 72px; }
+  .prose .closing .actions { display: grid; }
+  .prose .closing .actions > * { justify-content: center; text-align: center; }
+}
