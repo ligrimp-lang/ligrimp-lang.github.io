@@ -45,7 +45,7 @@ p, li { text-wrap: pretty; }
 
 .wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
 
-/* the bar with the site's name; it scrolls away with the page (on an iPhone a stuck bar would sit below Safari's own) */
+/* the bar with the site's name; it scrolls away with the page (the home page keeps it at the top, with the burger: home.css) */
 .top .wrap { display: flex; align-items: center; height: 72px; }
 .brand { font: 400 34px/1 var(--cond); font-stretch: 75%; color: var(--ink); }
 .brand b { color: var(--accent); font-weight: 400; }

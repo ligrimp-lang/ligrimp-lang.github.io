@@ -24,9 +24,33 @@ main { container-type: inline-size; min-width: 0; }
 @media (max-height: 800px) { .menu a:not(.brand) { min-height: 44px; } .menu .plain { min-height: 38px !important; } .menu hr { margin-block: 6px; } .menu .brand { padding-bottom: 10px; } }
 @media (prefers-color-scheme: dark) { .menu a { --m-ink: #f1f2f4; } .menu a:not(.brand):hover { background: #1f2227; } .menu hr { border-color: #2b2e35; } }
 
+/* where the left menu does not fit (iPhone, iPad), the bar stays at the very top with a burger, and the same menu opens under it.
+   The bar is solid and its ::before covers what an iPhone would show of the page above it. */
+.burger { display: none; }
+@media (max-width: 1099.98px) {
+  html { scroll-padding-top: 72px; }
+  html.menu-open { overflow: hidden; }
+  .top { position: sticky; top: 0; z-index: 30; background-color: var(--page); box-shadow: 0 1px 0 var(--rule); }
+  .top::before { content: ""; position: absolute; inset: -160px 0 100%; background-color: var(--page); }
+  .top .wrap { max-width: none; height: 68px; padding-inline: clamp(16px, 4vw, 56px); justify-content: space-between; }
+  .burger { display: grid; place-items: center; width: 52px; height: 52px; padding: 0; border: 0; border-radius: 16px; background: var(--tile); color: var(--ink); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .burger i { grid-area: 1 / 1; width: 24px; height: 2.5px; border-radius: 2px; background: currentColor; transition: transform .2s, opacity .2s; }
+  .burger i:nth-child(1) { transform: translateY(-7.5px); }
+  .burger i:nth-child(3) { transform: translateY(7.5px); }
+  .burger[aria-expanded="true"] i:nth-child(1) { transform: rotate(45deg); }
+  .burger[aria-expanded="true"] i:nth-child(2) { opacity: 0; }
+  .burger[aria-expanded="true"] i:nth-child(3) { transform: rotate(-45deg); }
+  .menu.open { display: flex; flex-direction: column; gap: 2px; position: fixed; z-index: 29; top: 68px; left: 0; right: 0; height: calc(100vh - 68px); height: calc(100dvh - 68px); overflow-y: auto; overscroll-behavior: contain; padding: 6px clamp(4px, calc(4vw - 12px), 44px) calc(28px + env(safe-area-inset-bottom)); background-color: var(--page); }
+  .menu.open .brand { display: none; }
+  .menu.open a:not(.brand) { min-height: 54px !important; font: 400 26px/1.05 var(--cond); font-stretch: 75%; }
+  .menu.open img { width: 38px; height: 38px; }
+}
+@media (prefers-reduced-motion: reduce) { .burger i { transition: none; } }
+
 /* the top */
 .hero { padding: clamp(28px, 6cqi, 76px) 0 clamp(40px, 6cqi, 80px); }
 .hero h1 { margin: 0 0 clamp(18px, 2.4cqi, 30px); font-size: clamp(62px, 11.4cqi, 176px); line-height: .9; }
+.hero .aim { margin: 0 0 clamp(16px, 2cqi, 26px); max-width: 30ch; font: 400 clamp(32px, 4.7cqi, 68px)/1.04 var(--cond); font-stretch: 75%; text-wrap: balance; }
 .hero .intro { margin: 0 0 clamp(28px, 4cqi, 48px); max-width: 46ch; font-size: clamp(20px, 2.1cqi, 26px); line-height: 1.4; color: var(--dim); }
 
 /* the segmented control, as the planners have it */
@@ -81,7 +105,7 @@ main { container-type: inline-size; min-width: 0; }
 .facts b { font: 400 clamp(52px, 7.4cqi, 104px)/.95 var(--cond); font-stretch: 75%; color: var(--ink); }
 .facts .out b { font-weight: 300; color: var(--accent); }
 @container (max-width: 640px) { .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-.how { margin: 18px clamp(6px, 1cqi, 12px) 8px; font-size: 17px; line-height: 1.5; color: var(--dim); }
+.how { margin: clamp(20px, 2.4cqi, 30px) clamp(6px, 1cqi, 12px) clamp(6px, 1cqi, 12px); max-width: 62ch; font-size: clamp(19px, 1.9cqi, 24px); line-height: 1.42; }
 .how a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
 
 /* the apps as a list of big rows, on a phone and a tablet */
@@ -100,7 +124,7 @@ main { container-type: inline-size; min-width: 0; }
 .answers h2 { margin: 0; font-size: clamp(38px, 4.8cqi, 64px); line-height: 1; }
 .answers-what { flex: 1 1 14em; color: var(--dim); }
 .answers-toggle { margin-left: auto; min-height: 56px; display: inline-flex; align-items: center; padding: 8px 24px; border-radius: 16px; background: var(--accent); color: var(--on-accent); }
-.answers-toggle::before { content: "Show the episodes"; }
+.answers-toggle::before { content: "Show the videos"; }
 details[open] .answers-toggle::before { content: "Hide"; }
 @container (max-width: 640px) { .answers-toggle { margin-left: 0; margin-top: 8px; } }
 .answers .lead-in { margin: 0; padding: 0 clamp(18px, 2.4cqi, 30px) 24px; max-width: 66ch; color: var(--dim); }

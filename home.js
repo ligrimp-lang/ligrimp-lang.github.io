@@ -31,6 +31,17 @@
     Object.keys(marks).forEach(function (id) { var s = document.getElementById(id); if (s) seen.observe(s); });
   }
 
+  // where the left menu does not fit, the burger opens it under the bar
+  var burger = document.querySelector('.burger'), menu = document.getElementById('menu'), page = document.querySelector('main');
+  function openMenu(on) {
+    menu.classList.toggle('open', on); document.documentElement.classList.toggle('menu-open', on); page.inert = on;
+    burger.setAttribute('aria-expanded', on); burger.setAttribute('aria-label', on ? 'Close the menu' : 'Menu');
+  }
+  burger.addEventListener('click', function () { openMenu(!menu.classList.contains('open')); });
+  all('a', menu).concat(all('.top .brand')).forEach(function (a) { a.addEventListener('click', function () { openMenu(false); }); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && menu.classList.contains('open')) { openMenu(false); burger.focus(); } });
+  window.matchMedia('(min-width: 1100px)').addEventListener('change', function () { openMenu(false); });
+
   // the episodes unfold from the menu and from a link to #answers; a poster with one play button until it plays
   var fold = document.querySelector('.answers-fold');
   function unfold() { if (location.hash === '#answers') fold.open = true; }
