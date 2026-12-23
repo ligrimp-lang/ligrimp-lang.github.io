@@ -147,7 +147,6 @@ details[open] .answers-toggle::before { content: "Hide"; }
 .panel .actions { margin: auto 0 0; padding-top: clamp(24px, 3cqi, 40px); }
 .panel .store { min-height: 68px; padding-inline: 30px; background: #fff; color: var(--band); font-size: 21px; }
 .panel .more { min-height: 68px; background: rgba(255, 255, 255, .14); color: #fff; }
-.today { margin: 16px 0 0; font-size: 17px; line-height: 1.4; color: var(--band-2); }
 @container (max-width: 780px) { .panel { grid-template-columns: minmax(0, 1fr); } .panel .film.phone { justify-self: center; } }
 @container (max-width: 520px) { .panel .store, .panel .more { width: 100%; justify-content: center; text-align: center; } .panel .actions { width: 100%; } .panel .store { font-size: 18.5px; padding-inline: 10px; white-space: nowrap; } }
 
