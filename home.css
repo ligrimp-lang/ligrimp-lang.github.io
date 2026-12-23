@@ -22,7 +22,6 @@ main { container-type: inline-size; min-width: 0; }
 .menu hr { flex: none; width: calc(100% - 24px); margin: 10px 12px; border: 0; border-top: 1px solid #dcdfe4; }
 .menu .plain { min-height: 44px !important; }
 @media (max-height: 800px) { .menu a:not(.brand) { min-height: 44px; } .menu .plain { min-height: 38px !important; } .menu hr { margin-block: 6px; } .menu .brand { padding-bottom: 10px; } }
-@media (prefers-color-scheme: dark) { .menu a { --m-ink: #f1f2f4; } .menu a:not(.brand):hover { background: #1f2227; } .menu hr { border-color: #2b2e35; } }
 
 /* where the left menu does not fit (iPhone, iPad), the bar stays at the very top with a burger, and the same menu opens under it.
    The bar is solid and its ::before covers what an iPhone would show of the page above it. */

@@ -1,14 +1,14 @@
 /* diver.today: what every page shares. The look is the apps' own of December 2026: a pale page, white cards with a one-pixel edge,
-   solid colours, nothing bold, big condensed figures. Each app has its palette (light, then dark), copied from the apps' code. */
+   solid colours, nothing bold, big condensed figures. Each app has its palette, copied from the apps' code. */
 
 :root {
-  color-scheme: light dark;
+  color-scheme: only light;   /* light for every visitor (Rustam, 2026-12-23) */
   --text: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --cond: Bahnschrift, sans-serif-condensed, system-ui, "Arial Narrow", sans-serif;   /* with font-stretch: 75%; on Apple devices this is SF Pro, condensed */
   --page: #f3f4f6; --card: #fff; --rule: #dcdfe4; --tile: #eceef1; --ink: #111316; --dim: #4c5360;
   --accent: #0a6e70; --on-accent: #fff; --accent-ink: var(--on-accent); --added: #6a4e86; --limit: #b25a00; --deco: #2e7d3a;
 }
-.mac { --page: #f3f4f6; --card: #fff; --rule: #dcdfe4; --tile: #eceef1; --water: #d5dae1; --band: #1b1e24; --band-2: #b9c0ca; --ink: #111316; --dim: #4c5360; --accent: #24707f; --on-accent: #fff; }
+.mac { --page: #f3f4f6; --card: #fff; --rule: #dcdfe4; --tile: #eceef1; --water: #d5dae1; --band: #24707f; --band-2: #d3edf2; --ink: #111316; --dim: #4c5360; --accent: #24707f; --on-accent: #fff; }
 .rec { --page: #f1f6f6; --card: #fff; --rule: #d3e0e0; --tile: #e1eeee; --water: #cde8e6; --band: #0a4f52; --band-2: #bfe6e3; --ink: #0b1d1e; --dim: #46595a; --accent: #0a6e70; --on-accent: #fff; }
 .tech { --page: #f4f3f8; --card: #fff; --rule: #dedcea; --tile: #eae8f3; --water: #dad6f0; --band: #3b3a78; --band-2: #d5d3f2; --ink: #15142a; --dim: #53526a; --accent: #4a49a0; --on-accent: #fff; }
 .pro { --page: #f8f3f3; --card: #fff; --rule: #ead9d9; --tile: #f6e6e5; --water: #f3dcdb; --band: #a31d1b; --band-2: #ffd9d4; --ink: #241111; --dim: #6a5150; --accent: #b3211e; --on-accent: #fff; }
@@ -18,19 +18,6 @@
 .ccr { --page: #f3f5f8; --card: #fff; --rule: #dce1e8; --tile: #e8edf5; --water: #dce6f3; --band: #12305f; --band-2: #bfd3f2; --ink: #0c1626; --dim: #4a5568; --accent: #1f4380; --on-accent: #fff; }
 .rig { --page: #f2f6fa; --card: #fff; --rule: #d8e2ec; --tile: #e3edf7; --water: #d2e8f7; --band: #1f5c99; --band-2: #bfe0f7; --ink: #0b1724; --dim: #475769; --accent: #0b64b8; --on-accent: #fff; }
 .breathe { --page: #eef3f6; --card: #fff; --rule: #d5e0e7; --tile: #e2ebf0; --water: #d3e2ec; --band: #35608f; --band-2: #cfe3f5; --ink: #101c26; --dim: #4a5b68; --accent: #2f5f94; --on-accent: #fff; }
-@media (prefers-color-scheme: dark) {
-  :root { --page: #0e0f12; --card: #17191d; --rule: #2b2e35; --tile: #1f2227; --ink: #f1f2f4; --dim: #a6adb8; --accent: #5fd0cc; --on-accent: #061516; --added: #c2a8e0; --limit: #ffc24d; --deco: #7dd891; }
-  .mac { --page: #0e0f12; --card: #17191d; --rule: #2b2e35; --tile: #1f2227; --water: #2b3038; --band: #1d2026; --band-2: #b0b7c2; --ink: #f1f2f4; --dim: #a6adb8; --accent: #6bc4dc; --on-accent: #061218; }
-  .rec { --page: #081314; --card: #101f20; --rule: #243a3b; --tile: #162b2c; --water: #12383a; --band: #073a3d; --band-2: #bfe6e3; --ink: #eef7f7; --dim: #a3b8b9; --accent: #5fd0cc; --on-accent: #061516; }
-  .tech { --page: #0c0b14; --card: #161522; --rule: #2c2a44; --tile: #1d1b30; --water: #25224a; --band: #2b2a5c; --band-2: #d5d3f2; --ink: #f1f0fa; --dim: #b0aec8; --accent: #a9a7f0; --on-accent: #100f22; }
-  .pro { --page: #140b0b; --card: #201413; --rule: #432726; --tile: #2e1b1a; --water: #4a1f1d; --band: #7c1715; --band-2: #ffd9d4; --ink: #faf0ef; --dim: #c9b0ae; --accent: #ff9d94; --on-accent: #240807; }
-  .deco { --page: #091215; --card: #111e22; --rule: #25383e; --tile: #182a2f; --water: #14383f; --band: #0a3540; --band-2: #a9e6ee; --ink: #eef6f8; --dim: #a4b7bd; --accent: #4fd3e2; --on-accent: #051518; }
-  .reel { --page: #081310; --card: #10201b; --rule: #243c34; --tile: #162c25; --water: #123a2f; --band: #08463a; --band-2: #b9ecdc; --ink: #eef8f4; --dim: #a3b9b1; --accent: #62d3b5; --on-accent: #061611; }
-  .log { --page: #0a1018; --card: #121b26; --rule: #26364a; --tile: #18283a; --water: #12384a; --band: #1c3a62; --band-2: #bfe9f2; --ink: #eef5fa; --dim: #a6b6c7; --accent: #3fd3e3; --on-accent: #061218; }
-  .ccr { --page: #0a0f18; --card: #131b29; --rule: #2a3447; --tile: #1b2638; --water: #1c2f4e; --band: #0d2346; --band-2: #bfd3f2; --ink: #f2f5fa; --dim: #a9b4c6; --accent: #8db0e6; --on-accent: #0a0f18; }
-  .rig { --page: #0a1119; --card: #121c27; --rule: #26384b; --tile: #182a3e; --water: #123552; --band: #154573; --band-2: #bfe0f7; --ink: #eef5fa; --dim: #a6b6c7; --accent: #6db4f5; --on-accent: #061218; }
-  .breathe { --page: #0b1116; --card: #131c23; --rule: #273640; --tile: #1a262f; --water: #1b3345; --band: #274a70; --band-2: #cfe3f5; --ink: #eef4f8; --dim: #a7b6c1; --accent: #8fc0ee; --on-accent: #08131d; }
-}
 
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; }
