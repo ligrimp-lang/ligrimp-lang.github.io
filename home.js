@@ -58,7 +58,7 @@
   var saver = navigator.connection && navigator.connection.saveData;
   var safari = /Apple/.test(navigator.vendor), low = false, films = all('.film[data-film]'), near = [], shown = new Map();
 
-  function file(f) { return 'video/' + f.dataset.film + '.mp4?v=20261223b'; }   // bump when a film changes
+  function file(f) { return 'video/' + f.dataset.film + '.mp4?v=20261226'; }   // bump when a film changes
   function load(f) {
     var v = f.querySelector('video');
     if (v.dataset.is !== f.dataset.film) { v.dataset.is = f.dataset.film; v.preload = 'auto'; v.src = file(f); }

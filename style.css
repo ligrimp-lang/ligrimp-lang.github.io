@@ -13,7 +13,7 @@
 .tech { --page: #f4f3f8; --card: #fff; --rule: #dedcea; --tile: #eae8f3; --water: #dad6f0; --band: #3b3a78; --band-2: #d5d3f2; --ink: #15142a; --dim: #53526a; --accent: #4a49a0; --on-accent: #fff; }
 .pro { --page: #f8f3f3; --card: #fff; --rule: #ead9d9; --tile: #f6e6e5; --water: #f3dcdb; --band: #a31d1b; --band-2: #ffd9d4; --ink: #241111; --dim: #6a5150; --accent: #b3211e; --on-accent: #fff; }
 .deco { --page: #f1f5f7; --card: #fff; --rule: #d5dfe4; --tile: #e2ecf0; --water: #cfe6ec; --band: #0c4350; --band-2: #a9e6ee; --ink: #0c1c21; --dim: #475a61; --accent: #0b6d7c; --on-accent: #fff; }
-.reel { --page: #f1f6f4; --card: #fff; --rule: #d3e2dc; --tile: #e0eee8; --water: #cbe7dd; --band: #0b5d4c; --band-2: #b9ecdc; --ink: #0c1f1a; --dim: #465a53; --accent: #0c6f5a; --on-accent: #fff; }
+.reel { --page: #f2f2f1; --card: #fff; --rule: #dbdbd8; --tile: #e9e9e7; --water: #d9dba5; --band: #47440b; --band-2: #e2e195; --ink: #181816; --dim: #52524e; --accent: #595800; --on-accent: #fff; }
 .log { --page: #f2f5f9; --card: #fff; --rule: #d8e0ea; --tile: #e4ecf4; --water: #d3e9f2; --band: #2a5286; --band-2: #bfe9f2; --ink: #0b1724; --dim: #475769; --accent: #0b6a8c; --on-accent: #fff; }
 .ccr { --page: #f3f5f8; --card: #fff; --rule: #dce1e8; --tile: #e8edf5; --water: #dce6f3; --band: #12305f; --band-2: #bfd3f2; --ink: #0c1626; --dim: #4a5568; --accent: #1f4380; --on-accent: #fff; }
 .rig { --page: #f2f6fa; --card: #fff; --rule: #d8e2ec; --tile: #e3edf7; --water: #d2e8f7; --band: #1f5c99; --band-2: #bfe0f7; --ink: #0b1724; --dim: #475769; --accent: #0b64b8; --on-accent: #fff; }

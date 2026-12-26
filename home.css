@@ -163,9 +163,11 @@ details[open] .answers-toggle::before { content: "Hide"; }
 .panel.across .film-box, .panel .side { display: grid; gap: 14px; align-content: start; }
 .panel .seg button[aria-pressed="true"] { background: #fff; color: var(--band); }
 .side .seg button { min-height: 56px; font-size: 24px; }
+.film.wide + .film.phone { display: none; }   /* a wide film with its iPhone twin: a phone gets the iPhone one */
 .film-note { margin: 0; font-size: 17px; line-height: 1.4; color: var(--band-2); }
 @container (max-width: 900px) { .panel.across .store { font-size: 18.5px; padding-inline: 18px; white-space: nowrap; } }
 @container (max-width: 780px) { .panel.across .top-line { grid-template-columns: minmax(0, 1fr); } .panel .side { justify-self: center; } }
+@container (max-width: 640px) { .film.wide:has(+ .film.phone) { display: none; } .film.wide + .film.phone { display: block; justify-self: center; } }
 @container (max-width: 520px) { .panel.across .film.wide { width: calc(100% + 32px); margin-inline: -16px; } .panel.across .seg button { font-size: 20px; } }
 
 .tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 1.6cqi, 24px); margin: clamp(12px, 1.6cqi, 24px) 0 0; padding: 0; list-style: none; }
